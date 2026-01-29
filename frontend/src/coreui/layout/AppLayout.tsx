@@ -24,7 +24,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Page content com scroll próprio */}
-        <main className="flex-1 overflow-y-auto p-6">{children}</main>
+        <main className="flex min-w-0 flex-1 justify-center overflow-y-auto">
+          <div className="w-full max-w-[1200px] px-6">{children}</div>
+        </main>
       </div>
     </div>
   );

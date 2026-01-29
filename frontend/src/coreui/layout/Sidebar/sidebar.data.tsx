@@ -35,6 +35,10 @@ export const tools: SidebarItem[] = [
     icon: <ToolCase />,
     subItems: [
       {
+        name: "Table",
+        path: "/table",
+      },
+      {
         name: "Buttons",
         path: "/buttons",
       },

@@ -766,3 +766,32 @@ span.flatpickr-weekday,
   scrollbar-width: thin;
   scrollbar-color: rgba(197, 197, 197, 0.3) transparent;
 }
+
+/* ===============================
+   Scrollbar suave para tabelas
+=============================== */
+
+/* Chrome, Edge, Safari */
+.table-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.5); /* slate-400 suave */
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.7); /* slate-500 */
+}
+
+/* Firefox */
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
