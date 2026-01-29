@@ -11,3 +11,4 @@ export * from "./TableEngine";
 export * from "./types";
 export * from "./TableFilters";
 export * from "./TableSortLabel";
+export * from "./TableContainer";

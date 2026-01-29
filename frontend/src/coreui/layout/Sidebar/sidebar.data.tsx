@@ -8,7 +8,7 @@ import {
   PieChartIcon,
   PlugInIcon,
   CheckLineIcon,
-  TaskIcon
+  TaskIcon,
 } from "@coreui/icons";
 import { SidebarItem } from "./sidebar.types";
 import {
@@ -18,16 +18,21 @@ import {
   StepForwardIcon,
   Table2Icon,
   ToolCase,
+  User2Icon,
 } from "lucide-react";
 
 export const mainMenu: SidebarItem[] = [
   {
+    name: "Cadastro de Pessoas",
+    icon: <User2Icon />,
+    path: "/persons",
+  },
+  {
     name: "Tarefas",
-    icon: <TaskIcon/>,
+    icon: <TaskIcon />,
     path: "/tasks",
-  }
+  },
 ];
-
 
 export const tools: SidebarItem[] = [
   {

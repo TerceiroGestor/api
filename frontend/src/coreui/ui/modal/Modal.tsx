@@ -52,7 +52,7 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-99999 flex items-center justify-center">
+    <div className="fixed inset-0 z-99999 z-[9999] flex items-center justify-center">
       {!isFullscreen && (
         <div className="absolute inset-0 bg-gray-400/50 backdrop-blur-[32px]" onClick={onClose} />
       )}
@@ -69,7 +69,6 @@ export const Modal: React.FC<ModalProps> = ({
         {/* HEADER */}
         {(title || showCloseButton) && (
           <div className="flex items-center justify-between border-b px-6 py-4">
-            
             {title && (
               <h3 className="text-lg font-medium text-gray-800 dark:text-white">{title}</h3>
             )}

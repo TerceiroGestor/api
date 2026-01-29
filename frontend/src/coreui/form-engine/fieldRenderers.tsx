@@ -1,7 +1,7 @@
 import React from "react";
 import { FormField } from "./types";
 
-import { InputDefault, InputMoney, InputCPF, InputDate } from "@coreui/ui/inputs";
+import { InputDefault, InputMoney, InputCPF, InputDate, InputImage } from "@coreui/ui/inputs";
 import { Toggle } from "@/coreui/ui/check";
 import { Select, MultiSelect } from "@/coreui/ui/select";
 import { RichText } from "@/coreui/ui/richtext/RichText";
@@ -46,7 +46,14 @@ export function FieldRenderer<T>({ field, value, disabled, onChange }: FieldRend
       return <InputMoney value={value} disabled={isDisabled} onChange={handleChange} />;
 
     case "cpf":
-      return <InputCPF value={value} disabled={isDisabled} onChange={handleChange} />;
+      return (
+        <InputCPF
+          value={value}
+          placeholder={"placeholder" in field ? field.placeholder : undefined}
+          disabled={isDisabled}
+          onChange={handleChange}
+        />
+      );
 
     case "boolean": {
       const persistAs = field.persistAs ?? "boolean";
@@ -85,6 +92,15 @@ export function FieldRenderer<T>({ field, value, disabled, onChange }: FieldRend
 
     case "date":
       return <InputDate value={value} disabled={isDisabled} onChange={onChange} />;
+
+    case "image":
+      return (
+        <InputImage
+          value={value}
+          onChange={(file) => onChange(file)}
+          onRemove={() => onChange(null)}
+        />
+      );
 
     default:
       return null;

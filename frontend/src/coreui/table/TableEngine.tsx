@@ -158,18 +158,15 @@ export function TableEngine<T>({ data, schema }: TableEngineProps<T>) {
                   </TableCell>
                 ))}
 
-                {schema.actions && (
+                {schema.actions?.row && (
                   <TableCell align="right" stickyRight>
-                    {schema.actions(row)}
+                    {schema.actions.row({ row })}
                   </TableCell>
                 )}
               </TableRow>
             ))}
           </tbody>
         </Table>
-      </div>
-      <div className="block md:hidden">
-        <TableMobileList data={processedData} schema={schema} />
       </div>
     </>
   );

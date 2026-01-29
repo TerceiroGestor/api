@@ -13,6 +13,12 @@ export type TableColumn<T> = {
   render?: (row: T) => React.ReactNode;
 };
 
+export type TableActions<T> = {
+  row?: (props: { row: T }) => React.ReactNode;
+  toolbar?: () => React.ReactNode;
+  bulk?: (rows: T[]) => React.ReactNode;
+};
+
 export type TableFilterType = "select" | "boolean";
 
 export type TableFilter<T> = {
@@ -36,7 +42,7 @@ export type SortState = {
 export type TableSchema<T> = {
   columns: TableColumn<T>[];
 
-  actions?: (row: T) => React.ReactNode;
+  actions?: TableActions<T>;
 
   search?: React.ReactNode;
 

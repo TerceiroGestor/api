@@ -10,3 +10,4 @@ export * from "./InputRG";
 export * from "./InputCEP";
 export * from "./InputTextarea";
 export * from "./InputDate";
+export * from "./InputImage";

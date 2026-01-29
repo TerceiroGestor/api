@@ -65,18 +65,23 @@ export function FormEngine<T>({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    console.log("submit", { currentStep, steps });
-
     if (steps) {
       const isLastStep = currentStep === steps.length - 1;
-
       if (!isLastStep) {
         setCurrentStep((s) => s + 1);
         return;
       }
     }
 
-    onSubmit(values);
+    const sanitized: any = { ...values };
+
+    Object.keys(sanitized).forEach((key) => {
+      if (sanitized[key] instanceof File) {
+        delete sanitized[key];
+      }
+    });
+
+    onSubmit(sanitized);
   }
 
   /* ======================================================

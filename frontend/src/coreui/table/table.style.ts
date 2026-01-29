@@ -21,12 +21,13 @@ export const tableStyle = {
     border-separate
     border-spacing-0
     text-sm
+    z-1
   `,
 
   head: `
     sticky
     top-0
-    z-20
+    z-1
     bg-white
     border-b border-gray-100
   `,
@@ -34,11 +35,13 @@ export const tableStyle = {
   body: `
     divide-y
     divide-gray-100
+    z-1
   `,
 
   row: `
     hover:bg-gray-50
     transition-colors
+    z-1
   `,
 
   cell: `
@@ -46,6 +49,7 @@ export const tableStyle = {
     py-3
     text-gray-700
     whitespace-nowrap
+    z-1
   `,
 
   headCell: `
@@ -55,14 +59,15 @@ export const tableStyle = {
     font-medium
     text-gray-500
     bg-white
+    z-1
   `,
 
   stickyRight: `
     sticky
     right-0
-    z-10
     bg-white
     border-l
     border-gray-200
+    z-1
   `,
 };

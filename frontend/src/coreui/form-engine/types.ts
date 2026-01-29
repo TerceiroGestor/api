@@ -4,7 +4,6 @@ import { ReactNode } from "react";
  * FIELD TYPES
  * ====================================================== */
 
-
 export type FieldType =
   | "text"
   | "number"
@@ -14,7 +13,8 @@ export type FieldType =
   | "select"
   | "multiselect"
   | "richtext"
-  | "date";
+  | "date"
+  | "image";
 
 /* ======================================================
  * BASE FIELD
@@ -41,7 +41,7 @@ export interface BaseField<T = any> {
 }
 
 /* ======================================================
- * SIMPLE INPUTS (text, number, money)
+ * SIMPLE INPUTS
  * ====================================================== */
 
 export interface TextField<T = any> extends BaseField<T> {
@@ -49,12 +49,20 @@ export interface TextField<T = any> extends BaseField<T> {
   placeholder?: string;
 }
 
+export interface ImageField<T = any> extends BaseField<T> {
+  type: "image";
+}
+
+/* ======================================================
+ * DATE
+ * ====================================================== */
+
 export interface DateField<T = any> extends BaseField<T> {
   type: "date";
 }
 
 /* ======================================================
- * BOOLEAN (checkbox / switch)
+ * BOOLEAN
  * ====================================================== */
 
 export interface BooleanField<T = any> extends BaseField<T> {
@@ -90,6 +98,7 @@ export interface RichTextField<T = any> extends BaseField<T> {
 
 export type FormField<T = any> =
   | TextField<T>
+  | ImageField<T>
   | BooleanField<T>
   | SelectField<T>
   | RichTextField<T>
@@ -100,13 +109,8 @@ export type FormField<T = any> =
  * ====================================================== */
 
 export interface FormStep {
-  /** Título do step */
   title: string;
-
-  /** Campos que pertencem ao step (por name) */
   fields: string[];
-
-  /** Conteúdo opcional (descrição, aviso, etc.) */
   description?: ReactNode;
 }
 
@@ -127,24 +131,11 @@ export type FormActions = {
 
 export interface FormEngineProps<T = any> {
   id?: string;
-
-  /** Lista de campos do formulário */
   fields: FormField<T>[];
-
-  /** Steps opcionais */
   steps?: FormStep[];
-
-  /** Valores iniciais (modo edição) */
   initialValues?: Partial<T>;
-
-  /** Callback de submit */
   onSubmit: (values: T) => void;
-
-  /** Renderização customizada de botões */
   renderFooter?: ReactNode;
-
-  /** Desabilita todo o formulário */
   disabled?: boolean;
-
   actions?: FormActions;
 }
